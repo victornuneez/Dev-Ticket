@@ -1,6 +1,6 @@
 # Dev-Ticket
 
-Tablero Kanban para gestión de tareas de desarrollo, construido como aplicación de ejemplo usando el framework **[Apheleia](https://github.com/victornuneez/Framework--Apheleia)** (Virtual DOM + JSX + estado estilo Redux).
+Tablero para gestión de tareas de desarrollo, construido como aplicación de ejemplo usando el framework **[Apheleia](https://github.com/victornuneez/Framework--Apheleia)** (Virtual DOM + JSX + estado estilo Redux).
 
 ## Descripción
 
@@ -173,8 +173,3 @@ store notifica a los listeners (render)
 update(root, <App />) reconcilia el DOM con el nuevo estado
 ```
 
-## Limitaciones conocidas
-
-- El formulario de creación de tareas no valida campos vacíos (se puede crear una tarea sin título).
-- No hay persistencia: al recargar la página se pierde todo el estado (no usa `localStorage` ni backend).
-- La `key` en `TaskCard` no tiene efecto real en la reconciliación, ya que el framework actual compara hijos por índice y no por identidad.
