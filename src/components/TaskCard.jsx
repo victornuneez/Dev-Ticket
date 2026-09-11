@@ -1,7 +1,6 @@
 import  { createElement } from '../../framework.js';
 import { NEW, IN_PROGRESS, DONE } from '../constanst.js';
 export const TaskCard = ({ task, onMoveTask, onDeleteTask }) => {
-
     let actionButton; // Sirve como contenedor temporal del boton que corresponde a cada tarea segun su estado antes de renderizar.
     if(task.status === NEW) {
         actionButton = (

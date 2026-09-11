@@ -1,5 +1,6 @@
 import { createElement } from "../../framework.js";
 import { TaskCard } from "./TaskCard.jsx";
+import { DONE } from "../constanst.js";
 
 export const Column = ({ title, tasks, onMoveTask, onDeleteTask }) => {
     return (

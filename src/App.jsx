@@ -22,7 +22,6 @@ export const App = (props) => {
         store.dispatch(DELETE_TASK(id));
     };
 
-
     return (
         <div id="app">
             <h1>Ticket-Dev</h1>

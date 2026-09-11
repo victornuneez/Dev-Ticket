@@ -31,6 +31,7 @@ export const taskReducer = (state, action) => {
             tasks: state.tasks.filter(task => task.id !== action.payload)
         };
     }
+
     return state; // Si llega una accion que no conoce el reducer devuelve el estado sin cambios.
 
 };
