@@ -1,87 +1,221 @@
 # Dev-Ticket
 
-Tablero para gestión de tareas de desarrollo, construido como aplicación de ejemplo usando el framework **[Apheleia](https://github.com/victornuneez/Framework--Apheleia)** (Virtual DOM + JSX + estado estilo Redux).
+Dev-Ticket es una aplicación web para la gestión de tareas de desarrollo, construida utilizando **[Apheleia](https://github.com/victornuneez/Framework--Apheleia)**, un mini-framework de UI declarativa desarrollado desde cero con JavaScript.
+
+La aplicación funciona como un ejemplo práctico de las capacidades de Apheleia, utilizando:
+
+- Virtual DOM.
+- JSX.
+- Componentes funcionales.
+- Reconciliación.
+- Store global de estado.
+- Actions y reducer.
+- Renderizado declarativo.
+
+---
 
 ## Descripción
 
-Dev-Ticket permite crear tareas, asignarlas a un desarrollador, y moverlas a través de tres columnas de estado:
+Dev-Ticket permite crear tareas, asignarlas a un desarrollador y moverlas a través de tres estados:
 
-**Nuevos → En Desarrollo → Realizados**
+```text
+Nuevos → En Desarrollo → Realizados
+```
 
-Todo el estado de la aplicación (tareas y desarrolladores) vive en un único store global, y la UI se re-renderiza automáticamente cada vez que el estado cambia.
+Cada cambio realizado por el usuario actualiza el estado global de la aplicación.
+
+El store notifica el cambio y la aplicación vuelve a renderizarse mediante el sistema de actualización y reconciliación de Apheleia.
+
+---
 
 ## Características
 
 - Crear tareas indicando título y desarrollador asignado.
-- Tablero con 3 columnas según el estado de la tarea (`NEW`, `IN_PROGRESS`, `DONE`).
-- Cada tarjeta de tarea muestra una acción distinta según su estado:
-  - **Nuevos** → botón "Iniciar Desarrollo".
-  - **En Desarrollo** → botón "Terminar Tarea".
-  - **Realizados** → botón "Eliminar".
-- Estado centralizado con `createStore` / `createAction` / `reducer` (patrón Redux).
-- Renderizado 100% declarativo con JSX, sin manipulación manual del DOM fuera del framework.
+- Visualizar las tareas organizadas en tres columnas.
+- Mover tareas entre los estados:
+  - Nuevos
+  - En Desarrollo
+  - Realizados
+- Eliminar tareas realizadas.
+- Estado centralizado mediante `createStore`.
+- Actions creadas mediante `createAction`.
+- Actualización del estado mediante un reducer.
+- Renderizado declarativo utilizando JSX.
+- Reconciliación del Virtual DOM con el DOM real mediante Apheleia.
+- Separación de responsabilidades entre componentes, acciones, reducer y store.
+
+---
 
 ## Requisitos
 
-- Node.js y npm (para transpilar JSX con Babel).
-- Un navegador moderno con soporte de ES Modules.
+Para ejecutar el proyecto necesitás:
 
-## Estructura del proyecto
+- Node.js
+- npm
+- Un navegador web moderno
 
-```
-Dev-Ticket/
-├── dist/                      # Código transpilado (generado con Babel, no editar a mano)
-├── node_modules/
-├── src/
-│   ├── components/
-│   │   ├── TaskForm.jsx       # Formulario para crear una nueva tarea
-│   │   ├── Board.jsx          # Contenedor de las 3 columnas, filtra tareas por estado
-│   │   ├── Column.jsx         # Una columna del tablero, renderiza su lista de tareas
-│   │   └── TaskCard.jsx       # Tarjeta individual de tarea con su botón de acción
-│   ├── actions.js             # Action creators: CREATE_TASK, MOVE_TASK, DELETE_TASK
-│   ├── App.jsx                # Componente raíz: layout, handlers de acciones
-│   ├── constanst.js           # Constantes de estado: NEW, IN_PROGRESS, DONE
-│   ├── main.jsx               # Punto de entrada: monta <App /> y se suscribe al store
-│   ├── reducer.js             # taskReducer: lógica pura de actualización de estado
-│   └── store.js               # Instancia del store (createStore + estado inicial)
-├── .gitignore
-├── babel.config.json
-├── framework.js               # Core del framework Apheleia (VDOM, store)
-├── index.html
-├── package-lock.json
-├── package.json
-└── README.md
-```
+El proyecto utiliza Babel para transformar JSX antes de ejecutarse en el navegador.
+
+---
 
 ## Instalación
 
+Cloná el repositorio:
+
 ```bash
 git clone <url-del-repositorio>
+```
+
+Entrá al proyecto:
+
+```bash
 cd Dev-Ticket
+```
+
+Instalá las dependencias:
+
+```bash
 npm install
 ```
 
-## Uso
+---
 
-### 1. Transpilar el código JSX
+## Construcción del proyecto
+
+Dev-Ticket utiliza el sistema de build proporcionado por Apheleia.
+
+Para transformar el código fuente y generar la carpeta `dist/`:
 
 ```bash
-npx babel src --out-dir dist
+npm run build
 ```
 
-> ⚠️ **Importante:** después de transpilar, revisar manualmente los archivos generados en `dist/` (`main.js`, `App.js`, `Board.js`, `Column.js`) y corregir las rutas de importación de `.jsx` a `.js`, ya que Babel no ajusta las extensiones automáticamente. Ver la documentación del framework para más detalle sobre este problema conocido.
+El comando ejecuta:
 
-### 2. Abrir la aplicación
+```text
+Babel
+  ↓
+Transformación JSX → JavaScript
+  ↓
+Generación de dist/
+  ↓
+build.js
+  ↓
+Corrección automática de las importaciones .jsx → .js
+```
 
-Servir `index.html` con cualquier servidor estático (por ejemplo, la extensión Live Server de VS Code, o `npx serve`), ya que los ES Modules no funcionan correctamente abriendo el archivo directamente con `file://`.
+No es necesario modificar manualmente los archivos generados dentro de `dist/`.
+
+---
+
+## Ejecución
+
+Después de construir el proyecto:
+
+```bash
+npm run build
+```
+
+podés iniciar un servidor HTTP local.
+
+Por ejemplo:
 
 ```bash
 npx serve .
 ```
 
-## Arquitectura de la aplicación
+Luego abrí en el navegador la dirección proporcionada por el servidor.
 
-### Estado global (`store.js`)
+> **Importante:** es necesario utilizar un servidor HTTP porque la aplicación utiliza ES Modules. Abrir `index.html` directamente mediante `file://` puede impedir que los módulos JavaScript se carguen correctamente.
+
+---
+
+## Estructura del proyecto
+
+```
+Dev-Ticket/
+│
+├── dist/
+│   └── ...                    # Código generado por Babel
+│
+├── src/
+│   ├── components/
+│   │   ├── TaskForm.jsx       # Formulario para crear tareas
+│   │   ├── Board.jsx          # Tablero y distribución de tareas
+│   │   ├── Column.jsx         # Columna de tareas
+│   │   └── TaskCard.jsx       # Tarjeta individual de tarea
+│   │
+│   ├── actions.js             # Action creators
+│   ├── App.jsx                # Componente raíz
+│   ├── constanst.js           # Estados posibles de una tarea
+│   ├── main.jsx               # Punto de entrada
+│   ├── reducer.js             # Reducer de tareas
+│   └── store.js               # Store global
+│
+├── framework.js               # Core de Apheleia utilizado por la aplicación
+├── babel.config.json
+├── build.js
+├── index.html
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+---
+
+## Arquitectura
+
+La aplicación separa las responsabilidades principales de la siguiente manera:
+
+```
+                    App.jsx
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+      TaskForm.jsx              Board.jsx
+                                      │
+                         ┌────────────┼────────────┐
+                         │            │            │
+                     Column.jsx  Column.jsx  Column.jsx
+                         │            │            │
+                     TaskCard     TaskCard     TaskCard
+
+                       │
+                       ▼
+                    actions
+                       │
+                       ▼
+                    store
+                       │
+                       ▼
+                    reducer
+                       │
+                       ▼
+                  nuevo estado
+                       │
+                       ▼
+                    render
+                       │
+                       ▼
+                  Apheleia
+                       │
+                       ▼
+                Virtual DOM
+                       │
+                       ▼
+                Reconciliación
+                       │
+                       ▼
+                   DOM real
+```
+
+---
+
+## Estado global
+
+El estado principal de la aplicación se encuentra en `store.js`.
+
+El estado inicial contiene las tareas y los desarrolladores disponibles:
 
 ```js
 const initialState = {
@@ -90,86 +224,362 @@ const initialState = {
 };
 ```
 
-El store se crea una única vez con `createStore(taskReducer, initialState)` y se comparte importándolo desde `store.js` en cualquier componente que lo necesite (`App.jsx`, `TaskForm.jsx` indirectamente vía props).
+El store se crea utilizando `createStore()` proporcionado por Apheleia:
 
-### Acciones (`actions.js`)
+```js
+const store = createStore(taskReducer, initialState);
+```
 
-Se definen tres *action creators* con `createAction`:
+La aplicación utiliza un único store global para centralizar el estado.
+
+---
+
+## Acciones
+
+Las acciones de la aplicación se encuentran en `actions.js`.
+
+Se utilizan tres actions principales:
 
 | Acción | Payload | Descripción |
 |---|---|---|
-| `CREATE_TASK` | `{ id, title, developer, status }` | Crea una nueva tarea con estado inicial `NEW`. |
-| `MOVE_TASK` | `{ id, newStatus }` | Cambia el estado de una tarea existente. |
-| `DELETE_TASK` | `id` | Elimina una tarea por su `id`. |
+| `CREATE_TASK` | `{ id, title, developer, status }` | Crea una nueva tarea. |
+| `MOVE_TASK` | `{ id, newStatus }` | Cambia el estado de una tarea. |
+| `DELETE_TASK` | `id` | Elimina una tarea. |
 
-### Reducer (`reducer.js`)
+Las acciones se crean mediante `createAction()` de Apheleia.
 
-`taskReducer` es una función pura que recibe el estado actual y una acción, y devuelve un nuevo estado sin mutar el anterior:
+---
 
-- **`CREATE_TASK`**: agrega la nueva tarea al final del array `tasks`.
-- **`MOVE_TASK`**: recorre `tasks` con `.map`, y a la tarea cuyo `id` coincide le actualiza el campo `status`; el resto de tareas se devuelven sin cambios.
-- **`DELETE_TASK`**: filtra el array `tasks`, excluyendo la tarea cuyo `id` coincide con el payload.
-- Si la acción no coincide con ninguno de los tipos anteriores, se devuelve el estado sin cambios (comportamiento estándar de un reducer).
+## Reducer
 
-### Constantes de estado (`constanst.js`)
+La lógica de actualización del estado se encuentra en `reducer.js`.
 
-Los tres posibles estados de una tarea se centralizan como constantes (`NEW`, `IN_PROGRESS`, `DONE`) para evitar *strings* repetidos y errores de tipeo al comparar estados en distintos archivos.
+`taskReducer` recibe:
 
-### Punto de entrada (`main.jsx`)
-
-```jsx
-const render = () => {
-    update(root, <App />);
-}
-
-store.subscribe(render);
-render();
+```text
+estado actual + acción
 ```
 
-Se suscribe la función `render` al store, de modo que **cada `dispatch`** (crear, mover o eliminar una tarea) dispara automáticamente un nuevo render de toda la aplicación con el estado actualizado.
+y devuelve:
+
+```text
+nuevo estado
+```
+
+El reducer maneja las siguientes operaciones.
+
+### `CREATE_TASK`
+
+Agrega la nueva tarea al array `tasks`.
+
+### `MOVE_TASK`
+
+Utiliza `.map()` para recorrer las tareas.
+
+Cuando encuentra una tarea cuyo `id` coincide con el recibido, genera una nueva tarea actualizando su `status`.
+
+Las demás tareas permanecen sin cambios.
+
+### `DELETE_TASK`
+
+Utiliza `.filter()` para crear un nuevo array excluyendo la tarea cuyo `id` coincide con el recibido.
+
+### Acción desconocida
+
+Si el reducer recibe una acción que no reconoce, devuelve el estado actual sin modificaciones.
+
+---
+
+## Estados de una tarea
+
+Los estados posibles se encuentran centralizados en `constanst.js`:
+
+- `NEW`
+- `IN_PROGRESS`
+- `DONE`
+
+Estos valores permiten evitar repetir strings directamente en diferentes archivos y reducen el riesgo de errores de escritura al comparar estados.
+
+El flujo de una tarea es:
+
+```
+NEW
+ │
+ ▼
+IN_PROGRESS
+ │
+ ▼
+DONE
+```
+
+---
 
 ## Componentes
 
-### `App.jsx` (raíz)
+### `App.jsx`
 
-Define los tres *handlers* que traducen eventos de UI en `dispatch` de acciones (`handleCreateTask`, `handleMoveTask`, `handleDeleteTask`), lee el estado actual con `store.getState()` y lo pasa como props a `TaskForm` y `Board`.
+Es el componente raíz de la aplicación.
+
+Su responsabilidad principal es coordinar la aplicación.
+
+Define los handlers:
+
+- `handleCreateTask`
+- `handleMoveTask`
+- `handleDeleteTask`
+
+Estos handlers reciben eventos provenientes de los componentes hijos y los convierten en acciones enviadas al store.
+
+También obtiene el estado actual mediante:
+
+```js
+store.getState();
+```
+
+y pasa los datos necesarios mediante props.
 
 ### `TaskForm.jsx`
 
-Formulario controlado manualmente vía DOM (`document.getElementById`) en lugar de estado reactivo por input, dado que el framework no cuenta con *hooks* de estado local. Al hacer clic en "Crear Tarea", lee los valores del `input` de título y del `select` de desarrollador, invoca `onCreateTask(title, dev)` y limpia el campo de texto.
+Es responsable de la creación de nuevas tareas.
+
+El formulario recibe mediante props:
+
+- la lista de desarrolladores;
+- `onCreateTask`.
+
+Cuando el usuario crea una tarea:
+
+1. obtiene el título;
+2. obtiene el desarrollador seleccionado;
+3. ejecuta `onCreateTask(title, developer)`;
+4. limpia el campo de título.
+
+El framework utilizado por el proyecto no implementa hooks ni estado local reactivo, por lo que el formulario obtiene los valores de los elementos del DOM.
 
 ### `Board.jsx`
 
-Filtra el array completo de `tasks` en tres subconjuntos según su `status`, y renderiza una `Column` por cada uno (`Nuevos`, `En Desarrollo`, `Realizados`), delegando hacia abajo los handlers `onMoveTask` y `onDeleteTask`.
+Es responsable de organizar las tareas en las tres columnas.
+
+Recibe todas las tareas y las divide según su `status`:
+
+- `NEW`
+- `IN_PROGRESS`
+- `DONE`
+
+Después crea una `Column` para cada estado.
+
+También delega los handlers de movimiento y eliminación hacia los componentes correspondientes.
 
 ### `Column.jsx`
 
-Recibe una lista ya filtrada de tareas y un título, y renderiza una `TaskCard` por cada tarea, usando `key={task.id}` (aunque, según el framework actual, la reconciliación es por índice y no usa realmente esa `key` para el diffing).
+Representa una columna del tablero.
+
+Recibe:
+
+- título de la columna;
+- lista de tareas;
+- handlers necesarios para modificar las tareas.
+
+Por cada tarea recibida renderiza un `TaskCard`.
 
 ### `TaskCard.jsx`
 
-Muestra el título y el desarrollador de la tarea, y calcula dinámicamente qué botón de acción mostrar según el `status` de la tarea (`Iniciar Desarrollo` / `Terminar Tarea` / `Eliminar`).
+Representa una tarea individual.
 
-> **Nota de implementación (dejada como comentario en el propio código):** el botón se arma siempre dentro de una variable (`actionButton`) usando `if/else if` en vez de operadores condicionales cortos como `status === NEW && <button>...</button>`. Esto es intencional: el framework **no descarta valores `false`** al construir el árbol virtual, por lo que si `status` no coincidiera con la condición, el `&&` devolvería `false` y el framework intentaría crear un nodo DOM a partir de ese `false`, rompiendo el render. Usar `if/else if` garantiza que `actionButton` siempre sea un elemento válido.
+Muestra:
 
-## Flujo de datos (resumen)
+- título;
+- desarrollador asignado;
+- acción disponible según el estado.
+
+Las acciones disponibles son:
+
+| Estado | Acción |
+|---|---|
+| `NEW` | Iniciar Desarrollo |
+| `IN_PROGRESS` | Terminar Tarea |
+| `DONE` | Eliminar |
+
+La acción se construye mediante `if / else if` para garantizar que el valor enviado al Virtual DOM sea siempre un elemento válido.
+
+Esto es necesario debido a una limitación actual de Apheleia: el framework no descarta automáticamente valores `false` dentro del árbol de Virtual DOM.
+
+Por ese motivo, una expresión como:
+
+```jsx
+{status === NEW && <button>...</button>}
+```
+
+puede producir `false` cuando la condición no se cumple.
+
+El componente utiliza `if / else if` para evitar que ese valor llegue al Virtual DOM.
+
+---
+
+## Renderizado y estado
+
+El punto de entrada de la aplicación se encuentra en `main.jsx`.
+
+El renderizado se define mediante:
+
+```js
+const render = () => {
+    update(root, <App />);
+};
+```
+
+La función se suscribe al store:
+
+```js
+store.subscribe(render);
+```
+
+y se ejecuta inicialmente:
+
+```js
+render();
+```
+
+Esto genera el siguiente flujo:
 
 ```
-Usuario interactúa (crear / mover / eliminar tarea)
-        │
-        ▼
-Componente llama a un handler (ej. onCreateTask)
-        │
-        ▼
-App.jsx → store.dispatch(ACTION(payload))
-        │
-        ▼
-taskReducer calcula el nuevo estado
-        │
-        ▼
-store notifica a los listeners (render)
-        │
-        ▼
-update(root, <App />) reconcilia el DOM con el nuevo estado
+store.dispatch()
+      │
+      ▼
+   reducer
+      │
+      ▼
+nuevo estado
+      │
+      ▼
+store notifica
+      │
+      ▼
+   render()
+      │
+      ▼
+update(root, <App />)
+      │
+      ▼
+Virtual DOM nuevo
+      │
+      ▼
+reconciliación
+      │
+      ▼
+DOM actualizado
 ```
 
+---
+
+## Flujo de una interacción
+
+Por ejemplo, cuando el usuario crea una tarea:
+
+```
+Usuario
+   │
+   ▼
+TaskForm
+   │
+   ▼
+onCreateTask()
+   │
+   ▼
+App.jsx
+   │
+   ▼
+store.dispatch(CREATE_TASK(...))
+   │
+   ▼
+taskReducer
+   │
+   ▼
+nuevo estado
+   │
+   ▼
+store notifica a render()
+   │
+   ▼
+update(root, <App />)
+   │
+   ▼
+Virtual DOM
+   │
+   ▼
+reconciliación
+   │
+   ▼
+DOM actualizado
+```
+
+El mismo patrón se utiliza para mover y eliminar tareas.
+
+---
+
+## Relación con Apheleia
+
+Dev-Ticket no implementa su propio sistema de Virtual DOM ni su propio store.
+
+Utiliza las funcionalidades proporcionadas por Apheleia:
+
+```
+Apheleia
+├── createElement()
+├── update()
+├── createStore()
+├── createAction()
+└── reconciliación
+```
+
+Dev-Ticket utiliza esas herramientas para construir una aplicación completa:
+
+```
+Apheleia
+    │
+    ├── Virtual DOM
+    ├── JSX
+    ├── reconciliación
+    └── estado global
+            │
+            ▼
+       Dev-Ticket
+            │
+            ├── tareas
+            ├── desarrolladores
+            ├── columnas
+            └── acciones
+```
+
+El objetivo del proyecto es demostrar cómo puede utilizarse Apheleia en una aplicación real de pequeña escala.
+
+---
+
+## Tecnologías utilizadas
+
+- JavaScript
+- JSX
+- Babel
+- Virtual DOM
+- ES Modules
+- Apheleia
+
+---
+
+## Objetivo del proyecto
+
+Dev-Ticket fue desarrollado como una aplicación práctica para utilizar y comprobar las capacidades del framework Apheleia.
+
+El proyecto permite observar cómo conceptos como:
+
+- componentes;
+- JSX;
+- Virtual DOM;
+- reconciliación;
+- estado global;
+- actions;
+- reducers;
+
+pueden combinarse para construir una interfaz interactiva sin utilizar un framework externo como React.
+
+Apheleia proporciona la infraestructura de renderizado y estado, mientras que Dev-Ticket utiliza esa infraestructura para resolver el problema concreto de gestionar un tablero de tareas de desarrollo.
