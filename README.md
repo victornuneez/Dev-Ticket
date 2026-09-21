@@ -583,3 +583,9 @@ El proyecto permite observar cómo conceptos como:
 pueden combinarse para construir una interfaz interactiva sin utilizar un framework externo como React.
 
 Apheleia proporciona la infraestructura de renderizado y estado, mientras que Dev-Ticket utiliza esa infraestructura para resolver el problema concreto de gestionar un tablero de tareas de desarrollo.
+
+## Autor
+
+Victor Nunez
+
+
