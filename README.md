@@ -155,6 +155,7 @@ Dev-Ticket/
 ├── framework.js               # Core de Apheleia utilizado por la aplicación
 ├── babel.config.json
 ├── build.js
+├── styles.css                # Tema cyberpunk púrpura
 ├── index.html
 ├── package.json
 ├── package-lock.json
@@ -543,9 +544,14 @@ El objetivo del proyecto es demostrar cómo puede utilizarse Apheleia en una apl
 
 ---
 
+## Interfaz
+
+Tablero Kanban con CSS puro, estética cyberpunk y paleta monocromática púrpura. Incluye fondo oscuro, detalles neón, tarjetas y controles con estados de foco visibles, y distribución adaptable a pantallas pequeñas. No requiere librerías de estilos.
+
 ## Tecnologías utilizadas
 
 - JavaScript
+- CSS
 - JSX
 - Babel
 - Virtual DOM
