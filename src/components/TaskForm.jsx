@@ -15,7 +15,8 @@ export const TaskForm = ({ developers, onCreateTask }) => {
             <button onClick={() => {
                 const title = document.getElementById('title').value;
                 const dev = document.getElementById('developersSelect').value;
-                onCreateTask(title, dev)
+                if (!title.trim() || !developers.includes(dev)) return;
+                onCreateTask(title.trim(), dev)
                 document.getElementById('title').value = '';
             }}>
                 Crear Tarea
