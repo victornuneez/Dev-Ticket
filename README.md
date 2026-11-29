@@ -63,7 +63,7 @@ El proyecto utiliza Babel para transformar JSX antes de ejecutarse en el navegad
 Cloná el repositorio:
 
 ```bash
-git clone <url-del-repositorio>
+git clone https://github.com/victornuneez/Dev-Ticket.git
 ```
 
 Entrá al proyecto:
@@ -155,6 +155,7 @@ Dev-Ticket/
 ├── framework.js               # Core de Apheleia utilizado por la aplicación
 ├── babel.config.json
 ├── build.js
+├── styles.css                # Tema cyberpunk púrpura
 ├── index.html
 ├── package.json
 ├── package-lock.json
@@ -400,19 +401,7 @@ Las acciones disponibles son:
 | `IN_PROGRESS` | Terminar Tarea |
 | `DONE` | Eliminar |
 
-La acción se construye mediante `if / else if` para garantizar que el valor enviado al Virtual DOM sea siempre un elemento válido.
-
-Esto es necesario debido a una limitación actual de Apheleia: el framework no descarta automáticamente valores `false` dentro del árbol de Virtual DOM.
-
-Por ese motivo, una expresión como:
-
-```jsx
-{status === NEW && <button>...</button>}
-```
-
-puede producir `false` cuando la condición no se cumple.
-
-El componente utiliza `if / else if` para evitar que ese valor llegue al Virtual DOM.
+La acción se construye mediante `if / else if` según el estado. La copia de Apheleia descarta hijos nulos, indefinidos y booleanos, y corrige la eliminación de múltiples nodos durante la reconciliación.
 
 ---
 
@@ -555,9 +544,14 @@ El objetivo del proyecto es demostrar cómo puede utilizarse Apheleia en una apl
 
 ---
 
+## Interfaz
+
+Tablero Kanban con CSS puro, estética cyberpunk y paleta monocromática púrpura. Incluye fondo oscuro, detalles neón, tarjetas y controles con estados de foco visibles, y distribución adaptable a pantallas pequeñas. No requiere librerías de estilos.
+
 ## Tecnologías utilizadas
 
 - JavaScript
+- CSS
 - JSX
 - Babel
 - Virtual DOM
@@ -583,6 +577,10 @@ El proyecto permite observar cómo conceptos como:
 pueden combinarse para construir una interfaz interactiva sin utilizar un framework externo como React.
 
 Apheleia proporciona la infraestructura de renderizado y estado, mientras que Dev-Ticket utiliza esa infraestructura para resolver el problema concreto de gestionar un tablero de tareas de desarrollo.
+
+## Limitaciones
+
+Las tareas se mantienen en memoria y se pierden al recargar la página. La aplicación utiliza una copia local de `framework.js`, no una dependencia instalada de Apheleia. No incluye backend ni persistencia.
 
 ## Autor
 

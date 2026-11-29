@@ -10,7 +10,8 @@ import { Board } from './components/Board.jsx';
 export const App = (props) => {
 
     const handleCreateTask = (title, dev) => {
-        const newTask = { id: Date.now(), title, developer: dev, status: NEW };
+        if (typeof title !== 'string' || !title.trim() || !store.getState().developers.includes(dev)) return;
+        const newTask = { id: crypto.randomUUID(), title: title.trim(), developer: dev, status: NEW };
         store.dispatch(CREATE_TASK(newTask));
     };
 
