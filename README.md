@@ -130,6 +130,16 @@ Luego abrí en el navegador la dirección proporcionada por el servidor.
 
 ---
 
+## Publicación en GitHub Pages
+
+El workflow `.github/workflows/pages.yml` instala dependencias con `npm ci`, compila el JSX y prepara un sitio estático con `index.html`, `styles.css`, `framework.js` y `dist/`. Las rutas relativas permiten servirlo bajo `/Dev-Ticket/` sin modificar la aplicación.
+
+Para habilitar la publicación, seleccionar **Settings > Pages > Build and deployment > Source > GitHub Actions**. El workflow comprueba la compilación en los pull requests y publica desde `main` después de integrar los cambios; también admite ejecución manual desde Actions.
+
+URL prevista: https://victornuneez.github.io/Dev-Ticket/ (disponible una vez completado el despliegue).
+
+La demo no requiere backend ni credenciales. Las tareas se mantienen en memoria y se pierden al recargar la página.
+
 ## Estructura del proyecto
 
 ```
