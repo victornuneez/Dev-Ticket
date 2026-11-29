@@ -1,0 +1,152 @@
+/* Dev-Ticket | Cyberpunk Purple */
+:root {
+    color-scheme: dark;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    --background: #10091c;
+    --surface: #1d1130;
+    --column: #211334;
+    --card: #302047;
+    --border: #65418e;
+    --neon: #d3a2ff;
+    --primary: #a855f7;
+    --text: #f4e9ff;
+    --muted: #c6aedf;
+}
+* { box-sizing: border-box; }
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text);
+    background-color: var(--background);
+    background-image:
+        radial-gradient(ellipse at 50% 0%, #43206480, transparent 65%),
+        linear-gradient(#a855f708 1px, transparent 1px),
+        linear-gradient(90deg, #a855f708 1px, transparent 1px);
+    background-size: auto, 36px 36px, 36px 36px;
+}
+#app { width: min(1280px, 100%); margin: 0 auto; padding: 42px 28px 64px; }
+h1, h2, h3, p { margin: 0; }
+#app > h1 {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: clamp(1.8rem, 4vw, 2.65rem);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 22px #a855f76b;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+}
+.task-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(145px, 210px) auto;
+    gap: 12px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 0 24px #8b3bd51a;
+    margin-bottom: 28px;
+}
+input, select, button {
+    font: inherit;
+    min-height: 44px;
+    border-radius: 7px;
+}
+input, select {
+    width: 100%;
+    min-width: 0;
+    color: var(--text);
+    background: #140d23;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+}
+input::placeholder { color: var(--muted); }
+select option { background: var(--surface); color: var(--text); }
+button {
+    cursor: pointer;
+    color: var(--text);
+    background: #49256c;
+    border: 1px solid #9462ce;
+    padding: 10px 16px;
+    font-weight: 650;
+    transition: background .15s, box-shadow .15s, border-color .15s;
+}
+button:hover { background: #633493; border-color: var(--neon); box-shadow: 0 0 14px #a855f744; }
+.task-form > button { background: #8841ca; border-color: #c18bfa; }
+.task-form > button:hover { background: #9a4fdb; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 3px;
+}
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 18px; }
+.column {
+    --column-accent: #a855f7;
+    min-width: 0;
+    min-height: 300px;
+    background: var(--column);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--column-accent);
+    border-radius: 12px;
+    padding: 18px;
+}
+.column:nth-child(2) { --column-accent: #c084fc; }
+.column:nth-child(3) { --column-accent: #e0b4ff; }
+.column > h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .95rem;
+    font-family: "Consolas", "Courier New", monospace;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--column-accent);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.column > h2::before {
+    content: "";
+    flex: 0 0 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--column-accent);
+    box-shadow: 0 0 10px var(--column-accent);
+}
+.task-list { display: grid; gap: 12px; }
+.task-list:empty::after {
+    content: "Sin tareas";
+    display: block;
+    padding: 24px 12px;
+    color: var(--muted);
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+}
+.task-card {
+    display: grid;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid #754b9f;
+    border-left: 3px solid var(--column-accent);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+.task-card h3 { font-size: 1rem; line-height: 1.45; }
+.task-card p { color: var(--muted); font-size: .85rem; }
+.task-card button { width: 100%; }
+@media (max-width: 900px) {
+    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .task-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .task-form > input { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+    #app { padding: 24px 14px 40px; }
+    .board, .task-form { grid-template-columns: minmax(0, 1fr); }
+    .task-form { padding: 14px; }
+    .column { min-height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+}
