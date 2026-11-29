@@ -3,7 +3,7 @@ import { createElement } from "../../framework.js";
 // Componente del formulario para crear tareas.
 export const TaskForm = ({ developers, onCreateTask }) => {
     return (
-        <div>
+        <div className="task-form">
             <input id="title" type="text" placeholder="Titulo de la tarea" />
             
             <select id="developersSelect">
