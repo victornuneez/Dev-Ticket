@@ -31,8 +31,4 @@ export const TaskCard = ({ task, onMoveTask, onDeleteTask }) => {
     );
 };
 
-// Nota: Utilizamos una variable contenedora de un boton junto con los else if para que actionButton siempre tenga un elemento a renderizar. 
-// ERROR:
-// Porque el framework no escapa los valores false, los incluye en el arbol virtual.
-// Con esta logica evitamos que el framework cree el arbol virtual que describe la UI con un nodo de valor false.
-// Esto evita que el framework se rompa cuando quiera acceder a ese nodo. 
+// El framework descarta los hijos null, undefined y booleanos.
